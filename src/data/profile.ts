@@ -113,7 +113,7 @@ export const profile: Profile = {
         'REST API with scoped tokens and signed webhooks; two-factor sign-in required',
       ],
       links: [{ label: 'Live site', href: 'https://bzync.cloud' }],
-      image: '/projects/bzync-cloud.webp',
+      image: `${import.meta.env.BASE_URL}projects/bzync-cloud.webp`,
       layers: [
         { label: 'Users', parts: ['Developers', 'Small businesses'] },
         { label: 'Client', parts: ['Web console'] },
@@ -139,7 +139,7 @@ export const profile: Profile = {
         { label: 'Site', href: 'https://nextsql.bzync.com' },
         { label: 'Source', href: 'https://github.com/bzync/nextsql' },
       ],
-      image: '/projects/nextsql.webp',
+      image: `${import.meta.env.BASE_URL}projects/nextsql.webp`,
       layers: [
         { label: 'Clients', parts: ['Go', 'Node', 'PHP', 'Python'] },
         { label: 'Server', parts: ['nextsqld', 'Optimizer'] },

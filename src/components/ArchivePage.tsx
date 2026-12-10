@@ -164,7 +164,7 @@ export function ArchivePage() {
       <div className="mx-auto max-w-[1240px] px-6 py-12 md:px-12 md:py-20 lg:px-16 xl:px-24">
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <a href="/" className="group inline-flex min-h-11 items-center gap-2 text-[16px] font-semibold text-accent-strong">
+            <a href={import.meta.env.BASE_URL} className="group inline-flex min-h-11 items-center gap-2 text-[16px] font-semibold text-accent-strong">
               <span aria-hidden="true" className="transition-transform motion-reduce:transition-none group-hover:-translate-x-1">←</span>
               {profile.name}
             </a>

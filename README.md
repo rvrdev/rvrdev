@@ -45,13 +45,13 @@ A two-column portfolio: the name, role, nav and contact stay pinned on the left 
 Requires **Node.js 20.19+ or 22.12+** and npm.
 
 ```bash
-git clone https://github.com/rvrdev/rayan.git
-cd rayan
+git clone https://github.com/rvrdev/rvrdev.git
+cd rvrdev
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173. The archive page is at http://localhost:5173/archive/.
+Open http://localhost:5173/rvrdev/. The archive page is at http://localhost:5173/rvrdev/archive/.
 
 ### Scripts
 
@@ -108,7 +108,9 @@ projects: [
 
 ## Deployment
 
-`npm run build` writes a fully static site to `dist/` (`index.html` and `archive/index.html`). Upload that folder to any static host or web server; no rewrite rules are needed.
+Live at **https://rvrdev.github.io/rvrdev/**.
+
+Every push to `master` builds the site and publishes `dist/` to GitHub Pages through [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). The Vite `base` is `/rvrdev/` to match the Pages path, so link to files in `public/` with `import.meta.env.BASE_URL`, not a leading `/`.
 
 ## Contact
 

@@ -14,7 +14,7 @@ export function ThemeControl() {
   // Keep the tab icon in step with the chosen theme, not only the OS setting.
   useEffect(() => {
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
-    if (icon) icon.href = resolvedTheme === 'dark' ? '/favicon-dark.svg' : '/favicon-light.svg'
+    if (icon) icon.href = resolvedTheme === 'dark' ? `${import.meta.env.BASE_URL}favicon-dark.svg` : `${import.meta.env.BASE_URL}favicon-light.svg`
   }, [resolvedTheme])
 
   const change = (next: Theme) => {
