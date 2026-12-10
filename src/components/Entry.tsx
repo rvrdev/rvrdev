@@ -1,0 +1,43 @@
+import type { ReactNode } from 'react'
+
+/**
+ * One row of a list (a job or a project): a date column and the content.
+ * On large screens the hovered row lifts onto a tinted panel and its siblings fade,
+ * so the eye stays on one item at a time. The whole row is one link target when `href` is set.
+ */
+export function Entry({ when, title, subtitle, href, children }: { when: string; title: string; subtitle?: string; href?: string; children: ReactNode }) {
+  return (
+    <li className="group relative isolate grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1 pb-1 transition-opacity motion-reduce:transition-none sm:grid-cols-[8rem_minmax(0,1fr)] lg:group-hover/list:opacity-50 lg:hover:opacity-100!">
+      <span aria-hidden="true"
+        className="absolute -inset-x-4 -inset-y-4 -z-10 rounded-md transition-colors motion-reduce:transition-none max-lg:hidden lg:-inset-x-6 lg:group-hover:bg-accent-50 lg:dark:group-hover:bg-white/[0.04]" />
+      <p className="tnum mt-0.5 font-mono text-[14px] whitespace-nowrap text-muted-foreground">{when}</p>
+      <div>
+        <h3 className="text-[19px] leading-snug font-semibold">
+          {href ? (
+            <a href={href} className="inline-flex items-baseline gap-1.5 hover:text-accent-strong focus-visible:text-accent-strong lg:after:absolute lg:after:-inset-x-6 lg:after:-inset-y-4 lg:after:rounded-md">
+              {title}
+              <span aria-hidden="true" className="text-[15px] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+            </a>
+          ) : (
+            title
+          )}
+        </h3>
+        {subtitle && <p className="mt-0.5 text-[15px] text-muted-foreground">{subtitle}</p>}
+        {children}
+      </div>
+    </li>
+  )
+}
+
+export function StackLine({ items }: { items: string[] }) {
+  return (
+    <ul aria-label="Technologies used" className="mt-3 flex list-none flex-wrap gap-1.5 p-0">
+      {items.map((item) => (
+        <li key={item}
+          className="rounded-full bg-accent-50 px-3 py-1 text-[13px] leading-5 font-medium text-accent-strong dark:bg-accent-400/10">
+          {item}
+        </li>
+      ))}
+    </ul>
+  )
+}
